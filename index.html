@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Do You Love Me? ❤️</title>
+
+    <style>
+        body {
+            margin: 0;
+            overflow: hidden;
+            background: linear-gradient(to right, #ff9a9e, #fecfef);
+            font-family: Arial, sans-serif;
+            text-align: center;
+        }
+
+        .container {
+            position: relative;
+            top: 20vh;
+        }
+
+        h1 {
+            font-size: 30px;
+        }
+
+        img {
+            width: 200px;
+            margin: 20px;
+        }
+
+        button {
+            padding: 10px 20px;
+            font-size: 18px;
+            margin: 10px;
+            cursor: pointer;
+        }
+
+        .yes {
+            background: red;
+            color: white;
+        }
+
+        .no {
+            background: gray;
+            color: white;
+        }
+
+        .heart {
+            position: fixed;
+            top: -10px;
+            color: red;
+            animation: fall 3s linear infinite;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(100vh);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <img id="gif" src="https://media.giphy.com/media/MDJ9IbxxvDUQM/giphy.gif">
+        <h1 id="question">Do you love me? ❤️</h1>
+        <button class="yes" onclick="sayYes()">Yes 💖</button>
+        <button class="no" onclick="sayNo()">No 😢</button>
+    </div>
+
+    <audio id="music" src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"></audio>
+
+    <script>
+        let noCount = 0;
+        const question = document.getElementById("question");
+        const gif = document.getElementById("gif");
+        const noBtn = document.querySelector(".no");
+        const music = document.getElementById("music");
+
+        function sayNo() {
+            noCount++;
+
+            if (noCount === 1) {
+                question.innerText = "Please think again 🥺";
+                gif.src = "https://media.giphy.com/media/l2QDM9Jnim1YVILXa/giphy.gif";
+            }
+            else if (noCount === 2) {
+                question.innerText = "Ek baar aur soch lo hmm 😢";
+                gif.src = "https://media.giphy.com/media/3oriO0OEd9QIDdllqo/giphy.gif";
+            }
+            else {
+                question.innerText = "Ab No dabane ka option hi nahi 😏";
+                gif.src = "https://media.giphy.com/media/26BRuo6sLetdllPAQ/giphy.gif";
+                noBtn.addEventListener("mouseover", moveButton);
+            }
+        }
+
+        function moveButton() {
+            const x = Math.random() * (window.innerWidth - 100);
+            const y = Math.random() * (window.innerHeight - 50);
+
+            noBtn.style.position = "absolute";
+            noBtn.style.left = x + "px";
+            noBtn.style.top = y + "px";
+        }
+
+        function sayYes() {
+            question.innerText = "Yayyyyy 🥰 I knew it!!! ❤️";
+            gif.src = "https://media.giphy.com/media/5GoVLqeAOo6PK/giphy.gif";
+            music.play();
+            createHearts();
+        }
+
+        function createHearts() {
+            setInterval(() => {
+                const heart = document.createElement("div");
+                heart.innerHTML = "❤️";
+                heart.classList.add("heart");
+                heart.style.left = Math.random() * 100 + "vw";
+                heart.style.fontSize = Math.random() * 20 + 20 + "px";
+                document.body.appendChild(heart);
+
+                setTimeout(() => {
+                    heart.remove();
+                }, 3000);
+            }, 300);
+        }
+    </script>
+
+</body>
+
+</html>
